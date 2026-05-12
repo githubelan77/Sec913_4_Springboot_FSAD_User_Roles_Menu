@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+.roles-page {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-family: 'Cinzel', Georgia, serif;
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* scrollbar */
+.roles-page::-webkit-scrollbar { width: 4px; }
+.roles-page::-webkit-scrollbar-track { background: transparent; }
+.roles-page::-webkit-scrollbar-thumb { background: rgba(180,40,40,0.35); border-radius: 2px; }
+
+/* ── Section card ─────────────────────────────────── */
+.rm-section {
+    background: rgba(12, 5, 5, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(180, 40, 40, 0.22);
+    border-radius: 4px;
+    padding: 22px 26px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* top accent */
+.rm-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c0392b, #e74c3c, #c0392b, transparent);
+}
+
+/* ── Section label ───────────────────────────────── */
+.rm-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(220, 140, 140, 0.75);
+    margin-bottom: 16px;
+}
+
+/* ── Row ─────────────────────────────────────────── */
+.rm-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ── Inputs ──────────────────────────────────────── */
+.rm-input {
+    flex: 1;
+    min-width: 160px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(180, 40, 40, 0.25);
+    border-radius: 3px;
+    color: #f0e0e0;
+    font-size: 13px;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
+    outline: none;
+    transition: border 0.2s, background 0.2s;
+}
+
+.rm-input-sm {
+    flex: 0 0 90px;
+    min-width: 90px;
+}
+
+.rm-input::placeholder {
+    color: rgba(200, 150, 150, 0.35);
+    font-size: 12px;
+}
+
+.rm-input:focus {
+    border-color: rgba(220, 80, 80, 0.60);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Select ──────────────────────────────────────── */
+.rm-select {
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(180, 40, 40, 0.25);
+    border-radius: 3px;
+    color: #f0e0e0;
+    font-size: 13px;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    min-width: 200px;
+    transition: border 0.2s;
+}
+
+.rm-select:focus {
+    border-color: rgba(220, 80, 80, 0.60);
+}
+
+.rm-select option {
+    background: #1a0808;
+    color: #f0e0e0;
+}
+
+/* ── Button ──────────────────────────────────────── */
+.rm-btn {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 50%, #8b1a1a 100%);
+    color: #f9e8e8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid rgba(220, 80, 80, 0.35);
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Cinzel', Georgia, serif;
+    white-space: nowrap;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    box-shadow: 0 3px 14px rgba(180, 30, 30, 0.30);
+}
+
+.rm-btn:hover {
+    background: linear-gradient(135deg, #a52020 0%, #e74c3c 50%, #a52020 100%);
+    box-shadow: 0 4px 20px rgba(220, 50, 50, 0.50);
+}
+
+.rm-btn:active {
+    transform: scale(0.97);
+}
+
+.rm-btn-save {
+    margin-top: 16px;
+}
+
+/* ── Chips (existing roles / menus) ──────────────── */
+.rm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.rm-chip {
+    padding: 4px 14px;
+    background: rgba(180, 30, 30, 0.18);
+    border: 1px solid rgba(180, 40, 40, 0.30);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(240, 190, 190, 0.80);
+}
+
+/* ── Checklist ───────────────────────────────────── */
+.rm-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 16px;
+}
+
+.rm-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(220, 180, 180, 0.75);
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.rm-check-item:hover {
+    color: #f0d0d0;
+}
+
+.rm-check-item input[type='checkbox'] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(180, 40, 40, 0.45);
+    border-radius: 2px;
+    background: rgba(255,255,255,0.03);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: border 0.2s, background 0.2s;
+}
+
+.rm-check-item input[type='checkbox']:checked {
+    background: #c0392b;
+    border-color: #e74c3c;
+}
+
+.rm-check-item input[type='checkbox']:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 9px;
+    border: 2px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+}
+
+/* ── Feedback message ────────────────────────────── */
+.rm-msg {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(220, 140, 140, 0.80);
+}
+
+/* ── Database Table ───────────────────────────────── */
+.rm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    font-size: 12px;
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+.rm-table thead tr {
+    border-bottom: 1px solid rgba(180, 40, 40, 0.35);
+}
+
+.rm-table th {
+    text-align: left;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(220, 140, 140, 0.70);
+}
+
+.rm-table td {
+    padding: 9px 14px;
+    color: rgba(230, 190, 190, 0.80);
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid rgba(180, 40, 40, 0.10);
+}
+
+.rm-table tbody tr:hover td {
+    background: rgba(180, 30, 30, 0.10);
+    color: #f0d0d0;
+}

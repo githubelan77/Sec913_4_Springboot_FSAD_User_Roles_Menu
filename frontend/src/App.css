@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+/* ── Reset ───────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Root ────────────────────────────────────────────── */
+.app {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('/dragonbackground.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Cinzel', Georgia, serif;
+    position: relative;
+}
+
+.app::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,4,4,0.58) 0%, rgba(30,8,8,0.48) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 420px;
+    max-width: 92vw;
+    background: rgba(12, 5, 5, 0.80);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(180, 40, 40, 0.28);
+    border-radius: 4px;
+    box-shadow:
+        0 0 60px rgba(180, 30, 30, 0.18),
+        0 8px 80px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 1px rgba(255, 80, 80, 0.05);
+    overflow: hidden;
+}
+
+/* crimson top accent line */
+.container::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c0392b, #e74c3c, #c0392b, transparent);
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.container-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 32px 20px;
+    border-bottom: 1px solid rgba(180, 40, 40, 0.15);
+}
+
+.container-header label {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #f5e6e6;
+    display: block;
+    cursor: default;
+}
+
+.container-header img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(220, 60, 60, 0.4));
+}
+
+/* ── Body ────────────────────────────────────────────── */
+.container-content {
+    padding: 8px 32px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* field labels */
+.container-content > label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(220, 160, 160, 0.75);
+    margin-top: 18px;
+    margin-bottom: 6px;
+    cursor: default;
+}
+
+/* switch-window label at the bottom */
+.container-content > label:last-child {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: none;
+    color: rgba(200, 160, 160, 0.65);
+    text-align: center;
+    margin-top: 16px;
+    cursor: pointer;
+}
+
+.container-content > label:last-child span {
+    color: #e57373;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+/* ── Input group ─────────────────────────────────────── */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group img {
+    position: absolute;
+    left: 13px;
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    opacity: 0.40;
+    filter: invert(80%) sepia(10%) saturate(400%) hue-rotate(320deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(180, 40, 40, 0.22);
+    border-radius: 3px;
+    color: #f0e0e0;
+    font-size: 14px;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
+    outline: none;
+    transition: border 0.2s ease, background 0.2s ease;
+    appearance: none;
+}
+
+.input-group input::placeholder {
+    color: rgba(200, 150, 150, 0.35);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: rgba(220, 80, 80, 0.60);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.input-group input.error,
+.input-group select.error {
+    border-color: rgba(220, 50, 50, 0.70);
+    background: rgba(180, 30, 30, 0.12);
+}
+
+/* ── Forgot password ─────────────────────────────────── */
+.container-content p {
+    text-align: right;
+    margin-top: 8px;
+    font-size: 11px;
+    color: rgba(200, 160, 160, 0.5);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.06em;
+}
+
+.container-content p span {
+    color: rgba(220, 100, 100, 0.80);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.container-content p span:hover {
+    color: #e57373;
+}
+
+/* ── Button ──────────────────────────────────────────── */
+.container-content button {
+    margin-top: 24px;
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 50%, #8b1a1a 100%);
+    color: #f9e8e8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: 1px solid rgba(220, 80, 80, 0.35);
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Cinzel', Georgia, serif;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 20px rgba(180, 30, 30, 0.35);
+}
+
+.container-content button:hover {
+    background: linear-gradient(135deg, #a52020 0%, #e74c3c 50%, #a52020 100%);
+    box-shadow: 0 4px 28px rgba(220, 50, 50, 0.55);
+}
+
+.container-content button:active {
+    transform: scale(0.98);
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+.container-footer {
+    padding: 14px 32px;
+    border-top: 1px solid rgba(180, 40, 40, 0.12);
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(180, 120, 120, 0.38);
+    font-family: 'Cinzel', Georgia, serif;
+}
